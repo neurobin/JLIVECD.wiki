@@ -1,5 +1,3 @@
-#Installing and booting new kernel in ubuntu live cd
-
 Don't do it unless you know what you are doing. 
 
 **Not every kernel in ubuntu mainline supports live system**
@@ -8,7 +6,7 @@ Therefore, choose a kernel which is supposed to support a live system e.g the ke
 
 >If you are experienced enough you can download the source and compile the kernel yourself with live system support enabled. For that, copy a config file from a kernel which already supports live system and use it to compile this new kernel.
 
-All been said and done, installing and inserting new kernel in live cd is easy. Just install them like you install any other package. 
+All been said and done, installing and inserting new kernel with JLiveCD is easy. Just install them like you install any other package. 
 
 >I generally use synaptic.
 
