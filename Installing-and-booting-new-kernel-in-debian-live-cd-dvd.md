@@ -14,6 +14,7 @@ There are several possibilities regarding kernel in Debian live cd/dvd:
 
 ```bash
 cd /mydir
+apt-get install git
 git clone git://git.debian.org/d-i/debian-installer.git
 cd debian-installer
 apt-get build-dep debian-installer
