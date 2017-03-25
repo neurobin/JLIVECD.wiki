@@ -19,3 +19,5 @@ Then after exiting the chroot, you will see a prompt like this:
 ......have you installed new kernel and want to boot the new kernel in live cd/dvd: (y/n)?:
 ```
 Give it `y` , it will ask the the kernel version, give the correct version (take a look inside `edit/lib/modules/` or `edit/boot`) and you are done; sit back and let it build the iso.
+
+N.B: The same method should work for Linux Mint.
