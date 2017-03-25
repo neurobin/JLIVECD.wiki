@@ -1,6 +1,6 @@
 JLiveCD itself is all command line, but it allows GUI tools to be run in chroot. Thus you can run any tool you want and do whatever you want with them.
 
-By default all of the configs are generated for the root account. But it's highly recommended that you use a standard user account. You can create one fairly easily and delete it after you are done with it.
+By default, all of the configs are generated for the root account, but it's highly recommended that you use a standard user account. You can create one fairly easily and delete it after you are done with it.
 
 # Create standard user account
 
