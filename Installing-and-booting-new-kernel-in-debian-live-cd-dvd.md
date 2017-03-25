@@ -28,7 +28,9 @@ dpkg-checkbuilddeps
 and install the dependencies if shown with `apt-get`
 
 ### Modify config
-Edit the *edit/mydir/debian-installer/build/config/common* file and correct the entries `DEBIAN_RELEASE` and `USE_UDEBS_FROM`.
+Edit the `edit/mydir/debian-installer/build/config/common` file and correct the entries `DEBIAN_RELEASE` and `USE_UDEBS_FROM`.
+
+See details in `edit/mydir/debian-installer/build/README`.
 
 ### Build d-i:
 
@@ -37,7 +39,7 @@ cd build
 make reallyclean
 fakeroot make build_cdrom_isolinux
 ```
-Now copy the contents of *edit/mydir/debian-installer/build/dest/cdrom* to *extracted/install*
+Now copy the contents of `edit/mydir/debian-installer/build/dest/cdrom` to `extracted/install`
 
 ```bash
 #These commands should be run in a host terminal not chroot.
@@ -46,6 +48,8 @@ cp -r edit/mydir/debian-installer/build/dest/cdrom/* extracted/install
 ```
 
 ## After exiting chroot:
+
+Give `y` to kernel prompt:
 
 ```bash
 === Have you installed new kernel and want to boot the new kernel in live cd/dvd: (y/n)?:
