@@ -13,7 +13,7 @@ There are several possibilities regarding kernel in Debian live cd/dvd:
 ### Get the d-i source:
 
 ```bash
-cd mydir
+cd /mydir
 git clone git://git.debian.org/d-i/debian-installer.git
 cd debian-installer
 apt-get build-dep debian-installer
