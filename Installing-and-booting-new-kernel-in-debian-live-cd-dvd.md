@@ -8,11 +8,12 @@ There are several possibilities regarding kernel in Debian live cd/dvd:
 
 # Only keep the new kernel
 
-## In chroot terminal:
+## In chroot:
 
 ### Get the d-i source:
 
 ```bash
+cd mydir
 git clone git://git.debian.org/d-i/debian-installer.git
 cd debian-installer
 apt-get build-dep debian-installer
@@ -27,7 +28,7 @@ dpkg-checkbuilddeps
 and install the dependencies if shown with `apt-get`
 
 ### Modify config
-Edit the build/config/common file ad correct the entries DEBIAN_RELEASE and USE_UDEBS_FROM.
+Edit the *edit/mydir/debian-installer/build/config/common* file and correct the entries `DEBIAN_RELEASE` and `USE_UDEBS_FROM`.
 
 ### Build d-i:
 
@@ -36,9 +37,15 @@ cd build
 make reallyclean
 fakeroot make build_cdrom_isolinux
 ```
-## In host terminal:
+Now copy the contents of *edit/mydir/debian-installer/build/dest/cdrom* to *extracted/install*
 
-After you exit chroot, give 'y' for the following prompt:
+```bash
+#These commands should be run in a host terminal not chroot.
+cd ~/mylivedir #change to your project dir path
+cp -r edit/mydir/debian-installer/build/dest/cdrom/* extracted/install
+```
+
+## After exiting chroot:
 
 ```bash
 === Have you installed new kernel and want to boot the new kernel in live cd/dvd: (y/n)?:
