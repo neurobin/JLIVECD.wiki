@@ -29,7 +29,9 @@ dpkg-checkbuilddeps
 and install the dependencies if shown with `apt-get`
 
 ### Modify config
-Edit the `edit/mydir/debian-installer/build/config/common` file and correct the entries `DEBIAN_RELEASE` and `USE_UDEBS_FROM`.
+
+1. Edit the `edit/mydir/debian-installer/build/config/common` file and correct the entries `DEBIAN_RELEASE` and `USE_UDEBS_FROM`.
+2. Edit the `edit/mydir/debian-installer/build/config/amd64.cfg` and correct `KERNELMAJOR` for amd64 build. Look for corresponding `.cfg` file for other architectures.
 
 See details in `edit/mydir/debian-installer/build/README`.
 
