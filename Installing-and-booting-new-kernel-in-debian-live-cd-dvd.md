@@ -34,6 +34,7 @@ and install the dependencies if shown with `apt-get`
 
 1. Edit the `edit/mydir/debian-installer/build/config/common` file and correct the entries `DEBIAN_RELEASE` and `USE_UDEBS_FROM`.
 2. Edit the `edit/mydir/debian-installer/build/config/amd64.cfg` and correct `KERNELMAJOR` for amd64 build. Look for corresponding `.cfg` file for other architectures.
+3. Edit the `edit/mydir/debian-installer/build/pkg-lists/base` file and add an entry `live-installer`
 
 See details in `edit/mydir/debian-installer/build/README`.
 
