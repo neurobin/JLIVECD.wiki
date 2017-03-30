@@ -1,17 +1,24 @@
-JLIVECD updates the required files for new kernel in live cd when desired, but that's not enough for debian-installer.
+JLIVECD prompts for rebuilding initrd for new kernel which is sufficient for Ubuntu and Linux Mint but not for debian. Debian-installer will throw kernel version mismatch if the version of live kernel and installer kernel doens't match. You can go about two ways to solve this problem:
+
+1. Download an official debian-installer build matching your kernel version or
+2. Rebuild the debian-installer from source for your specific kernel.
 
 There are several possibilities regarding kernel in Debian live cd/dvd:
 
-# Safest kernel upgrade
-Keep the base kernel and do not boot the new kernel in live session: Give `n` for initrd and kernel related prompts and you are done. You won't get any kernel change in the live session but your new kernel will get installed in new installation and that's the safest result you can get without doing much work.
+# Downloading debian-installer build
+This is where debian keeps their daily builds of d-i:
 
-# Kernel upgrade for live session only
-You can upgrade the kernel for live session only without doing anything with debian-installer. Just give 'y' where it asks for rebuilding initrd and **do not uninstall the old kernel** But this method has a downside: the debian installer will throw kernel mismatch error when you try to install it. But, whatever, it will still allow you to install the system. (Direct install from the boot menu may not throw any error.)
+[di.debian.org/daily-images](https://d-i.debian.org/daily-images/)
 
-# Full kernel upgrade:
-This is the most tedious of them all. You need to rebuild debian-installer `initrd` which is not so easy task like the methods mentioned above.
+Navigate through the directories and find a d-i that will match your kernel. For example, right now I am upgrading my amd64 kernel to latest build, thus [amd64/daily/cdrom](https://d-i.debian.org/daily-images/amd64/daily/cdrom/) is the directory for me.
 
-You need to do several things:
+Download the normal initrd and vmlinuz and the gtk ones (total 4) and copy them to `edit/extracted/install` directory (inside project directory) in their respective places. After you close your chroot terminal, let JLIVECD to rebuild initrd if not done yet for the new kernel.
+
+# Rebuild d-i from source:
+
+Why you ask? Well, you can modify how the installer works and remove unnecessary thing that you don't need.
+
+Follow the steps below to rebuild and embed the new debian-installer with JLIVECD:
 
 ## In chroot:
 
@@ -35,15 +42,25 @@ and install the dependencies if shown with `apt-get`
 
 ### Modify config
 
-1. Edit the `edit/mydir/debian-installer/build/config/common` file and correct the entries `DEBIAN_RELEASE` and `USE_UDEBS_FROM`.
-2. Edit the `edit/mydir/debian-installer/build/config/amd64.cfg` and correct `KERNELMAJOR` for amd64 build. Look for corresponding `.cfg` file for other architectures.
-3. Edit the `edit/mydir/debian-installer/build/pkg-lists/base` file and add an entry `live-installer`
+#### build/config/common
+You can find this file inside *edit/mydir/debian-installer*. Edit it like this:
 
-See details in `edit/mydir/debian-installer/build/README`.
+1. Change `DEBIAN_RELEASE` to your target release, e.g `DEBIAN_RELEASE = stretch`, change the `DEBIAN_VERSION` property accordingly.
+2. Change `USE_UDEBS_FROM` to unstable or your target release. Keep it unstable if you are going for the latest, e.g `USE_UDEBS_FROM = unstable`
+3. Change `LINUX_KERNEL_ABI` to your kernel version (without the architecture part), e.g `LINUX_KERNEL_ABI = 4.9.0-2`
 
-**Note:** This part is very important, specially the pkg-lists. You need to select the correct packages, otherwise your installer may not work. Your installer may also not work if you use testing or unstable repository containing testing packages (you will have to investigate).
+#### build/config/arch.cfg
 
-**If your installer doesn't work, then maybe you didn't include required packages in `pkg-list/*` config files (i.e `pkg-lists/base`, `pkg-lists/common` etc..)**
+Here `arch` is your architecture, for example, if it's `amd64` the the file you will be editing is `amd64.cfg`. Edit it like this:
+
+1. Change `KERNELMAJOR` to correct version, e.g `KERNELMAJOR = 4.9`
+
+#### build/pkg-lists/common
+This is where you specify which package your debian-installer will contain.  This part is very important. You need to select the correct packages, otherwise your installer may not work.
+
+There are rules for specifying different packages for different builds, but as we are going to work with only one type of build, we can just simply ignore them and make it as easy as copy paste. Open the file named `base` and copy paste the content of this <script src="https://gist.github.com/neurobin/debd98f2abcb497ca446026c165ffb6f.js"></script>
+
+See more details in `edit/mydir/debian-installer/build/README`.
 
 ### Build d-i:
 
@@ -52,12 +69,13 @@ cd build
 make reallyclean
 fakeroot make build_cdrom_isolinux
 ```
-It should build two initrd (a normal one and a gtk one) with vmlinuz in `build/dest/` directory. Copy the contents of `edit/mydir/debian-installer/build/dest/cdrom` to `extracted/install`:
+It should build two initrd and vmlinuz (normal ones and gtk ones)  in `build/dest/` directory. Copy these into `extracted/install`:
 
 ```bash
 #These commands should be run in a host terminal not chroot.
 cd ~/mylivedir #change to your project dir path
 cp -r edit/mydir/debian-installer/build/dest/cdrom/* extracted/install
+rm extracted/install/*.tar.gz extracted/install/gtk/*.tar.gz
 ```
 ### Update pool and release package info
 Run the following command in chroot (inside `build` directory)
@@ -65,14 +83,14 @@ Run the following command in chroot (inside `build` directory)
 ```bash
 updarp -p
 ```
-It will create a `pool` directory. Delete `extracted/pool` and copy this `pool` directory into `extracted/` directory.
+It will create a `pool` directory. Delete `extracted/pool` and copy this `pool` directory into `extracted/`.
 
 Now, open a terminal on your project directory (the parent directory of `extracted/`) and run:
 
 ```bash
-updarp -d testing -ov stretch
+updarp -d dist -ov override-dist
 ```
-`testing` may be any codename like `jessie`, `stretch`, and `stretch` in `-ov` option needs to be a an actual release (not testing or unstable). It will create the release-package info for those dists (kept in `extracted/dists/`).
+`dist` may be any codename like `jessie`, `stretch`, and `override-dist` needs to be a an actual release (not testing or unstable). It will create the release-package info for those dists (kept in `extracted/dists/`).
 
 For a dist other than `testing` or `unstable` (sid), you could just do (and you should):
 
@@ -94,4 +112,4 @@ Rebuild the initrd if you have
 ```
 This will update the required files for booting new kernel in the live image.
 
-xxxx Cross your fingers and hope it works xxxx
+**That's all**
