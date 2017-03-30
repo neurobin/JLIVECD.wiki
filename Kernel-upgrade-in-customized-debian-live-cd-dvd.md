@@ -6,10 +6,10 @@ There are several possibilities regarding kernel in Debian live cd/dvd:
 Keep the base kernel and do not boot the new kernel in live session: Give `n` for initrd and kernel related prompts and you are done. You won't get any kernel change in the live session but your new kernel will get installed in new installation and that's the safest result you can get without doing much work.
 
 # Kernel upgrade for live session only
-You can upgrade the kernel for live session only without doing anything with debian-installer. Just give 'y' where it asks for rebuilding initrd and **do not uninstall the old kernel** But this method has a downside: the debian installer will throw kernel mismatch error when you try to install it. But, whatever, as long as it copies your files and sets up the system, you should be fine.
+You can upgrade the kernel for live session only without doing anything with debian-installer. Just give 'y' where it asks for rebuilding initrd and **do not uninstall the old kernel** But this method has a downside: the debian installer will throw kernel mismatch error when you try to install it. But, whatever, it will still allow you to install the system. (Direct install from the boot menu may not throw any error.)
 
 # Full kernel upgrade:
-This is the most tedious of them all. You need to build debian-installer `initrd` which is not so easy task like the methods mentioned above.
+This is the most tedious of them all. You need to rebuild debian-installer `initrd` which is not so easy task like the methods mentioned above.
 
 You need to do several things:
 
@@ -72,9 +72,9 @@ Now, open a terminal on your project directory (the parent directory of `extract
 ```bash
 updarp -d testing -ov stretch
 ```
-`testing` may be any codename like `jessie`, `stretch`, and `stretch` in `-ov` option should be a previous release. It will create the release-package info for those dists (kept in `extracted/dists/`).
+`testing` may be any codename like `jessie`, `stretch`, and `stretch` in `-ov` option needs to be a an actual release (not testing or unstable). It will create the release-package info for those dists (kept in `extracted/dists/`).
 
-For a dist other than `testing` or `unstable` (sid), you could just do:
+For a dist other than `testing` or `unstable` (sid), you could just do (and you should):
 
 ```bash
 updarp -d stretch #where stretch is the target dist
