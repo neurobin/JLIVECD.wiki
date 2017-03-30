@@ -1,4 +1,4 @@
-First you need to install the new kernel in your chroot. You can use `apt-get`, `synaptic`, `dpkg`, build from source or any means.
+First you need to install the new kernel in your chroot and two packages namely `live-boot` and `live-config`. You can use `apt-get`, `synaptic`, `dpkg`, build from source or any means.
 
 JLIVECD prompts for rebuilding initrd for new kernel which is sufficient for Ubuntu and Linux Mint but not for debian. Debian-installer will throw kernel version mismatch if the version of live kernel and installer kernel doens't match. You can go about two ways to solve this problem:
 
