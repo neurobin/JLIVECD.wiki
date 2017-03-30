@@ -10,7 +10,7 @@ This is where debian keeps their daily builds of d-i:
 
 Navigate through the directories and find a d-i that will match your kernel. For example, right now I am upgrading my amd64 kernel to latest build, thus [amd64/daily/cdrom](https://d-i.debian.org/daily-images/amd64/daily/cdrom/) is the directory for me.
 
-Download the normal initrd and vmlinuz and the gtk ones (total 4) and copy them to `edit/extracted/install` directory (inside project directory) in their respective places. After you close your chroot terminal, let JLIVECD to rebuild initrd if not done yet for the new kernel.
+Download the normal initrd and vmlinuz and the gtk ones (total 4) and copy them to `edit/extracted/install` directory (inside project directory) in their respective places. After you close your chroot terminal, let JLIVECD rebuild initrd if not done yet for the new kernel.
 
 # Rebuild d-i from source:
 
