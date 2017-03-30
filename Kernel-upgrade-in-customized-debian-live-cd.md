@@ -3,8 +3,6 @@ JLIVECD prompts for rebuilding initrd for new kernel which is sufficient for Ubu
 1. Download an official debian-installer build matching your kernel version or
 2. Rebuild the debian-installer from source for your specific kernel.
 
-There are several possibilities regarding kernel in Debian live cd/dvd:
-
 # Downloading debian-installer build
 This is where debian keeps their daily builds of d-i:
 
