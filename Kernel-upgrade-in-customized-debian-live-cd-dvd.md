@@ -43,7 +43,7 @@ See details in `edit/mydir/debian-installer/build/README`.
 
 **Note:** This part is very important, specially the pkg-lists. You need to select the correct packages, otherwise your installer may not work. Your installer may also not work if you use testing or unstable repository containing testing packages (you will have to investigate).
 
-**If your installer doesn't work, then maybe you didn't include required packages in `pkg-list/*` config files (i.e `pkg-lists/base`, `pkg-lists/common` etc..)
+**If your installer doesn't work, then maybe you didn't include required packages in `pkg-list/*` config files (i.e `pkg-lists/base`, `pkg-lists/common` etc..)**
 
 ### Build d-i:
 
