@@ -55,10 +55,13 @@ Here `arch` is your architecture, for example, if it's `amd64` then the file you
 
 1. Change `KERNELMAJOR` to correct version, e.g `KERNELMAJOR = 4.9` (looks like `major.minor` :D)
 
-#### build/pkg-lists/common
+### Modify package lists
+
+These list files are inside *build/pkg-list/*.
+
 This is where you specify which package your debian-installer will contain.  This part is very important. You need to select the correct packages, otherwise your installer will not work.
 
-There are rules for specifying different packages for different builds, but as we are going to work with only one type of build, we can just simply ignore them and make it as easy as copy paste. Open the file named `base` and copy paste [this list](https://gist.githubusercontent.com/neurobin/debd98f2abcb497ca446026c165ffb6f/raw/5ce94579f018f7c6d8263e9c530500b705165a82/di-udeb-pkg.list)
+There are rules for specifying different packages for different builds, but as we are going to work with only one type of build, we can just simply ignore them and make it as easy as copy paste. Open the file named `base` and copy paste [this list](https://gist.githubusercontent.com/neurobin/debd98f2abcb497ca446026c165ffb6f/raw/5ce94579f018f7c6d8263e9c530500b705165a82/di-udeb-pkg.list) [save the file]
 
 See more details in `edit/mydir/debian-installer/build/README`.
 
