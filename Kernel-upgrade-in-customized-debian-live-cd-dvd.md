@@ -1,4 +1,4 @@
-JLIVECD updates the required files for new kernel in live cd as usual, but that's not enough for debian-installer.
+JLIVECD updates the required files for new kernel in live cd when desired, but that's not enough for debian-installer.
 
 There are several possibilities regarding kernel in Debian live cd/dvd:
 
