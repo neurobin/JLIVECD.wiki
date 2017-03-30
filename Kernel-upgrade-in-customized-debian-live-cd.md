@@ -40,8 +40,10 @@ and install the dependencies if shown with `apt-get`
 
 ### Modify config
 
+You can find the following path/directories inside *edit/mydir/debian-installer*.
+
 #### build/config/common
-You can find this file inside *edit/mydir/debian-installer*. Edit it like this:
+Edit it like this:
 
 1. Change `DEBIAN_RELEASE` to your target release, e.g `DEBIAN_RELEASE = stretch`, change the `DEBIAN_VERSION` property accordingly.
 2. Change `USE_UDEBS_FROM` to `unstable` or your target release. Keep it `unstable` if you are going for the latest, e.g `USE_UDEBS_FROM = unstable`
@@ -56,7 +58,7 @@ Here `arch` is your architecture, for example, if it's `amd64` then the file you
 #### build/pkg-lists/common
 This is where you specify which package your debian-installer will contain.  This part is very important. You need to select the correct packages, otherwise your installer will not work.
 
-There are rules for specifying different packages for different builds, but as we are going to work with only one type of build, we can just simply ignore them and make it as easy as copy paste. Open the file named `base` and copy paste the content of this <script src="https://gist.github.com/neurobin/debd98f2abcb497ca446026c165ffb6f.js"></script>
+There are rules for specifying different packages for different builds, but as we are going to work with only one type of build, we can just simply ignore them and make it as easy as copy paste. Open the file named `base` and copy paste [this list](https://gist.githubusercontent.com/neurobin/debd98f2abcb497ca446026c165ffb6f/raw/5ce94579f018f7c6d8263e9c530500b705165a82/di-udeb-pkg.list)
 
 See more details in `edit/mydir/debian-installer/build/README`.
 
@@ -109,5 +111,3 @@ Rebuild the initrd if you have
 === Rebuild initrd: (y/n)?: y
 ```
 This will update the required files for booting new kernel in the live image.
-
-**That's all**
