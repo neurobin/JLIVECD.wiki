@@ -6,7 +6,7 @@ There are several possibilities regarding kernel in Debian live cd/dvd:
 Keep the base kernel and do not boot the new kernel in live session: Give `n` for initrd and kernel related prompts and you are done. You won't get any kernel change in the live session but your new kernel will get installed in new installation and that's the safest result you can get without doing much work.
 
 # Kernel upgrade for live session only
-You can upgrade the kernel for live session only without doing anything with debian-installer. Just give 'y' where it asks for rebuilding initrd and **do not uninstall the old kernel and do not rebuild its initrd** But this method has a downside: the debian installer will throw kernel mismatch error when you try to install it. But, whatever, as long as it copies your files and sets up the system, you should be fine.
+You can upgrade the kernel for live session only without doing anything with debian-installer. Just give 'y' where it asks for rebuilding initrd and **do not uninstall the old kernel** But this method has a downside: the debian installer will throw kernel mismatch error when you try to install it. But, whatever, as long as it copies your files and sets up the system, you should be fine.
 
 # Full kernel upgrade:
 This is the most tedious of them all. You need to build debian-installer `initrd` which is not so easy task like the methods mentioned above.
