@@ -31,7 +31,7 @@ After you are done, backup the settings (usually from .config folder)
 # Apply the settings
 To apply the settings, all you need to do is copy them in the `edit/etc/skel`, it's your live session `/home/user` directory.
 
-# Delete the account
+# Delete the standard user account
 To delete the account created before, run
 
 ```bash
