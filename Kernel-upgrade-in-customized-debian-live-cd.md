@@ -14,7 +14,7 @@ Download the normal initrd and vmlinuz and the gtk ones (total 4) and copy them 
 
 # Rebuild d-i from source:
 
-Why you ask? Well, you can modify how the installer works and remove unnecessary thing that you don't need.
+Why you ask? Well, you can modify how the installer works and remove unnecessary things that you don't need.
 
 Follow the steps below to rebuild and embed the new debian-installer with JLIVECD:
 
