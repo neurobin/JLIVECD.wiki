@@ -26,7 +26,7 @@ Run the individual program one by one and change their configs. For example, run
 
 **For xfce the greatest program to run in this case is the `xfce4-panel`**. It starts up the panel where you get everything else: all settings apps and tools including plugins and applets etc..
 
-After you are done backup the settings (usually in .config folder)
+After you are done, backup the settings (usually from .config folder)
 
 # Apply the settings
 To apply the settings, all you need to do is copy them in the `edit/etc/skel`, it's your live session `/home/user` directory.
