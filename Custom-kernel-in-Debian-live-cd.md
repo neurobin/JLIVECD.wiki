@@ -22,10 +22,21 @@ Follow the steps below to rebuild and integrate the new debian-installer with JL
 
 ## In chroot:
 
+You can do it in your host system too if it's running debian. Whatever system you use to build the d-i, we just need the following:
+
+1. initrd (two, normal one and gtk one)
+2. vmlinuz (two, normal one and gtk one)
+3. updated pool directory (created by `updarp -p`)
+4. updated release package info (created by `updarp`)
+
+The `updarp` script comes with JLIVECD by default and gets installed in chroot when you start it with JLIVECD and removed when you exit the chroot.
+
+> I have used a Ubuntu host system, thus I did it in chroot of a debian livecd.
+
 ### Get the d-i source:
 
 ```bash
-cd /mydir
+cd /mydir #mydir exists by defalut in JLIVECD chroot
 apt-get install git
 git clone git://git.debian.org/d-i/debian-installer.git
 cd debian-installer
@@ -39,6 +50,8 @@ Now to check if dependencies are installed correctly, run
 dpkg-checkbuilddeps
 ```
 and install the dependencies if shown with `apt-get`
+
+**You can remove these packages after you have successfully built a debian-installer image**
 
 ### Modify config
 
