@@ -15,8 +15,13 @@ All been said and done, installing and inserting new kernel with JLiveCD is easy
 >Synaptic is officially supported by JLIVECD, while other software managers are not. The cleaning process for synaptic is done by JLiveCD automatically, while for other package manager, you will need to do the cleaning yourself or those files will lie around there.
 
 Then after exiting the chroot, you will see a prompt like this:
-```
-......have you installed new kernel and want to boot the new kernel in live cd/dvd: (y/n)?:
+```bash
+*** ##### Init script & Kernel related #####
+Rebuild the initrd if you have 
+1. changed init scripts or kernel modules
+2. installed new kernel and want to boot that kernel in the live session.
+
+=== Rebuild initrd: (y/n)?: 
 ```
 Give it `y` , it will ask the the kernel version, give the correct version (take a look inside `edit/lib/modules/` or `edit/boot`) and you are done; sit back and let it build the iso.
 
