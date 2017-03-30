@@ -93,7 +93,7 @@ Now, open a terminal on your project directory (the parent directory of `extract
 ```bash
 updarp -d dist -ov override-dist
 ```
-`dist` may be any codename like `jessie`, `stretch`, and `override-dist` needs to be a an actual release (not testing or unstable). It will create the release-package info for those dists (kept in `extracted/dists/`).
+`dist` may be any codename like `jessie`, `stretch`, and `override-dist` needs to be a an actual release (not testing or unstable). It will update the release-package info for those dists (in `extracted/dists/`).
 
 For a dist other than `testing` or `unstable` (sid), you could just do (and you should):
 
