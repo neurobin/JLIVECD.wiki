@@ -16,7 +16,7 @@ Download the normal initrd and vmlinuz and the gtk ones (total 4) and copy them 
 
 Why you ask? Well, you can modify how the installer works and remove unnecessary things that you don't need.
 
-Follow the steps below to rebuild and embed the new debian-installer with JLIVECD:
+Follow the steps below to rebuild and integrate the new debian-installer with JLIVECD:
 
 ## In chroot:
 
