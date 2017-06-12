@@ -1,4 +1,4 @@
-There is no quirks getting a custom kernel in Archlinux live cd. Install the kernel as you install any other package (in chroot).
+There are no quirks getting a custom kernel in Archlinux live cd. Install the kernel as you install any other package (in chroot).
 
 For example:
 
