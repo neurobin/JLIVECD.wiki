@@ -13,4 +13,10 @@ To change secondary terminal, run in a host terminal:
 sudo JLopt -t2 actual-terminal-command
 ```
 
+Example:
+
+```bash
+sudo JLopt -t1 xfce4-terminal
+```
+
 N.B: Not all terminals are supported. If your terminal does not work, then it is not supported.
