@@ -12,3 +12,5 @@ To change secondary terminal, run in a host terminal:
 ```bash
 sudo JLopt -t2 actual-terminal-command
 ```
+
+N.B: Not all terminals are supported. If your terminal does not work, then it is not supported.
