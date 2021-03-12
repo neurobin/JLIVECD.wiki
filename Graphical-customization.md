@@ -17,7 +17,7 @@ Now all the configuration should be done within this account. You should backup 
 
 # Changing configuration of a software
 
-1. Run the software in chroot with the appropriate command (if it's GUI then its GUI will launch).
+1. Run the software in chroot with the appropriate command (if it's GUI then its GUI will launch). If GUI does not launch, you can try `gksu dbus-run-session <command>`. 
 2. Change the configuration like you usually do, then save the configuration files (usually inside ~/.config aka `edit/home/user/.config` folder) to another folder (you can use `edit/mydir`).
 3. `edit/etc/skel` is your actual home directory. Whatever you put here will end up in your live session home directory and any home directory that will be created for any user. So copy your configurations (.config or others) into this directory.
 
